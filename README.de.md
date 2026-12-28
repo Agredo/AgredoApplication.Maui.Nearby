@@ -33,6 +33,8 @@ builder.UseAgredoNearby("_myapp._tcp"); // Klein geschrieben, höchstens 15 Zeic
 
 Eine Mac-App in der Sandbox braucht außerdem `com.apple.security.network.client` und `com.apple.security.network.server` in den Entitlements.
 
+Der geheime Schlüssel des Geräts gehört in den Schlüsselbund. macOS öffnet ihn nur für Apps, die mit einem Team signiert sind und `keychain-access-groups` in den Entitlements haben. Sonst nimmt die Bibliothek eine Datei, die nur der Benutzer lesen kann. So läuft eine Mac-App auch während der Entwicklung. Signiere die fertige App, dann zieht der Schlüssel beim nächsten Koppeln in den Schlüsselbund um.
+
 **Android:** Die Bibliothek bringt `INTERNET` und `ACCESS_LOCAL_NETWORK` mit. Android 17 fragt den Nutzer beim Aufruf von `StartAsync`.
 
 **Windows:** Die Firewall fragt eventuell beim ersten Start. Lehnt der Nutzer ab, kommen andere Geräte nicht auf dieses. Es kann sich aber selbst mit ihnen verbinden.

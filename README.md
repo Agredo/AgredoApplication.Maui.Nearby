@@ -33,6 +33,8 @@ builder.UseAgredoNearby("_myapp._tcp"); // Lower case, at most 15 characters. On
 
 A Mac app in the sandbox also needs `com.apple.security.network.client` and `com.apple.security.network.server` in its entitlements.
 
+The secret key of the device belongs in the keychain. macOS only opens it for apps that are signed with a team and have `keychain-access-groups` in their entitlements. Otherwise the library uses a file that only the user can read, so a Mac app also runs during development. Sign the finished app, and the key moves to the keychain with the next pairing.
+
 **Android:** The library brings `INTERNET` and `ACCESS_LOCAL_NETWORK` along. Android 17 asks the user when `StartAsync` is called.
 
 **Windows:** The firewall may ask on the first start. If the user declines, other devices cannot connect to this one. It can still connect to them.
