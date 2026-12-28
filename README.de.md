@@ -6,7 +6,7 @@ Findet andere Geräte mit derselben App im gleichen Netz, koppelt sich mit ihnen
 
 Was die Geräte sich erzählen, entscheidet die App. Die Bibliothek weiß nichts von Datenbanken, Zusammenführen oder Konflikten.
 
-> Vorschau. Die Suche wird unter Windows und macOS automatisch getestet. Android und iOS lassen sich bauen, liefen aber noch auf keinem Gerät.
+> Vorschau. Unter Windows und macOS automatisch getestet, von Hand zwischen einem iPad und Windows. Android lässt sich bauen, lief aber noch auf keinem Gerät.
 
 | Schritt | Wie |
 |---|---|

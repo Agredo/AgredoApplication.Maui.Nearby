@@ -13,6 +13,7 @@ public sealed class NearbyService : INearby
 {
     // Strangers in the network must not be able to use up the memory with connections that never say anything.
     private const int MaximumOpenHandshakes = 8;
+    private const int MaximumWaiting = 64;
     private const int MaximumWrongTokens = 5;
 
     private static readonly TimeSpan NextAddress = TimeSpan.FromMilliseconds(300);
@@ -33,6 +34,7 @@ public sealed class NearbyService : INearby
     private CancellationTokenSource? running;
     private Task accepting = Task.CompletedTask;
     private Invitation? invitation;
+    private int waiting;
 
     public NearbyService(NearbyOptions options, INearbyStore store, IServiceDiscovery? discovery = null, TimeProvider? time = null)
     {
@@ -418,7 +420,7 @@ public sealed class NearbyService : INearby
     {
         await Task.Yield();
         using var _ = socket;
-        if (!await handshakes.WaitAsync(TimeSpan.Zero, CancellationToken.None).ConfigureAwait(false))
+        if (!await WaitForTurnAsync(cancellation).ConfigureAwait(false))
         {
             return;
         }
@@ -495,6 +497,29 @@ public sealed class NearbyService : INearby
         finally
         {
             EndHandshake();
+        }
+    }
+
+    // When strangers take all places, a real device waits for a moment instead of being sent away.
+    private async Task<bool> WaitForTurnAsync(CancellationToken cancellation)
+    {
+        if (Interlocked.Increment(ref waiting) > MaximumWaiting)
+        {
+            Interlocked.Decrement(ref waiting);
+            return false;
+        }
+
+        try
+        {
+            return await handshakes.WaitAsync(options.Timeout, cancellation).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return false;
+        }
+        finally
+        {
+            Interlocked.Decrement(ref waiting);
         }
     }
 

@@ -6,7 +6,7 @@ Finds other devices with the same app in the same network, pairs with them and e
 
 What the devices tell each other is up to the app. The library knows nothing about databases, merging or conflicts.
 
-> Preview. The search is tested automatically on Windows and macOS. Android and iOS compile, but have not been tested on devices yet.
+> Preview. Tested automatically on Windows and macOS, and by hand between an iPad and Windows. Android compiles, but has not been tested on a device yet.
 
 | Step | How |
 |---|---|
