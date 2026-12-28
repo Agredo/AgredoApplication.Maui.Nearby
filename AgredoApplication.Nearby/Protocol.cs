@@ -93,7 +93,7 @@ internal static class Protocol
 
     /// <summary>Proves that the connecting device has the key. Bound to this server and this connection's nonce.</summary>
     public static byte[] ProofOf(byte[] key, byte[] serverFingerprint, byte[] nonce) =>
-        HMACSHA256.HashData(key, [.. "nearby connect 1"u8, .. serverFingerprint, .. nonce]);
+        HMACSHA256.HashData(key, (byte[])[.. "nearby connect 1"u8, .. serverFingerprint, .. nonce]);
 
     /// <summary>
     /// The number to compare. It contains the certificate that the client really saw. With somebody in between that
@@ -102,7 +102,7 @@ internal static class Protocol
     /// </summary>
     public static string CodeOf(byte[] serverFingerprint, Guid client, byte[] clientFingerprint, byte[] clientNonce, byte[] serverNonce)
     {
-        var hash = SHA256.HashData([.. "nearby compare 1"u8, .. serverFingerprint, .. client.ToByteArray(), .. clientFingerprint, .. clientNonce, .. serverNonce]);
+        var hash = SHA256.HashData((byte[])[.. "nearby compare 1"u8, .. serverFingerprint, .. client.ToByteArray(), .. clientFingerprint, .. clientNonce, .. serverNonce]);
         var number = BinaryPrimitives.ReadUInt64BigEndian(hash) % CodeRange;
         return number.ToString("000 000", System.Globalization.CultureInfo.InvariantCulture);
     }
