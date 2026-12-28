@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AgredoApplication.Nearby/AgredoApplication.Nearby.csproj" />
+  <Project Path="AgredoApplication.Nearby.Tests/AgredoApplication.Nearby.Tests.csproj" />
+</Solution>
