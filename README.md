@@ -89,7 +89,7 @@ View models and services in projects of their own only need `AgredoApplication.N
 
 ## Sample
 
-`samples/Nearby.Sample` shows everything on one page: search, pairing, text, and 20 MB to measure the speed.
+`samples/Nearby.Sample` is a small app to send files and texts between your own devices: choose files, the other side accepts, then save or share them. `FileTransfer.cs` shows how an app builds its own protocol on top of the library.
 
 ```
 dotnet build samples/Nearby.Sample -t:Run -f net11.0-android

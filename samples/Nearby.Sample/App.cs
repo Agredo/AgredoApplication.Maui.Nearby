@@ -11,7 +11,8 @@ public class App(MainPage page, INearby nearby) : Application
         // Phones freeze the app in the background. Others would still see the device, but get no answer.
         window.Stopped += async (_, _) =>
         {
-            if (DeviceInfo.Current.Idiom != DeviceIdiom.Desktop)
+            // The file dialogs of Android also count as "in the background", but the user comes right back.
+            if (DeviceInfo.Current.Idiom != DeviceIdiom.Desktop && !page.IsDialogOpen)
             {
                 await nearby.StopAsync();
             }

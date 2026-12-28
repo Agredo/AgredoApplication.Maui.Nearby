@@ -41,7 +41,7 @@ Der geheime Schlüssel des Geräts gehört in den Schlüsselbund. macOS öffnet 
 
 ## Benutzen
 
-Den vollständigen Code zeigt die [englische Anleitung](README.md#use), die Test-App liegt in `samples/Nearby.Sample`. Das Wichtigste:
+Den vollständigen Code zeigt die [englische Anleitung](README.md#use), die Test-App liegt in `samples/Nearby.Sample`. Mit ihr schickst du Dateien und Texte zwischen deinen Geräten hin und her: Dateien auswählen, auf der anderen Seite annehmen, dann speichern oder teilen. Das Wichtigste:
 
 - `StartAsync` und `StopAsync` gehören auf die Seite, die sie braucht, nicht in den Start der App.
 - `PairAsync` und `PairingRequested` zeigen auf beiden Geräten dieselbe Zahl. `Invite` und `AcceptAsync` koppeln über einen Text, zum Beispiel als QR-Code.
