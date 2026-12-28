@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFrameworks>$(MauiTargetFrameworks)</TargetFrameworks>
+		<UseMaui>true</UseMaui>
+		<SingleProject>true</SingleProject>
+		<Description>Finds other devices with the same app in the network, pairs with them and exchanges data over an encrypted connection. For Android, iOS, macOS and Windows, with .NET MAUI.</Description>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\AgredoApplication.Nearby\AgredoApplication.Nearby.csproj" />
+	</ItemGroup>
+</Project>

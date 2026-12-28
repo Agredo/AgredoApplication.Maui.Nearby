@@ -115,7 +115,12 @@ public sealed class NearbyTests : IAsyncDisposable
         IPEndPoint? real = null;
         network.Redirect = service =>
         {
-            real ??= service.EndPoints[0];
+            if (service.Text["n"] != "Tablet")
+            {
+                return service;
+            }
+
+            real = service.EndPoints[0];
             return service with { EndPoints = [(IPEndPoint)trap.LocalEndpoint] };
         };
         await phone.StartAsync(Cancellation);

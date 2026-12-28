@@ -1,4 +1,8 @@
 <Solution>
   <Project Path="AgredoApplication.Nearby/AgredoApplication.Nearby.csproj" />
+  <Project Path="AgredoApplication.Maui.Nearby/AgredoApplication.Maui.Nearby.csproj" />
   <Project Path="AgredoApplication.Nearby.Tests/AgredoApplication.Nearby.Tests.csproj" />
+  <Project Path="samples/Nearby.Sample/Nearby.Sample.csproj">
+    <Deploy />
+  </Project>
 </Solution>
