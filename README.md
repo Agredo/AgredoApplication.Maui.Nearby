@@ -178,7 +178,7 @@ builder.UseAgredoNearby("_myapp._tcp", options => options.DeviceName = "Kitchen 
 - **Proof on both sides:** The connecting device recognizes the other one by its certificate and proves itself with a key that only these two know.
 - **Pairing:** If somebody sits between the devices, the numbers differ. The chance that they match anyway is one in a million for each attempt, and every attempt needs a person who confirms it.
 - **Invitations** are secret. They are valid once, and five wrong attempts end them. Show them, do not send them.
-- **The secret key** is in the keychain, in the Android keystore or in the data protection of Windows. macOS only opens the keychain for apps that are signed with a team and have `keychain-access-groups` in their entitlements. Otherwise the library uses a file that only the user can read. If you implement `INearbyStore`, you choose the place yourself.
+- **The secret key** is in the keychain, in the Android keystore or in the data protection of Windows. macOS only opens the keychain for apps that are signed with a team and have `keychain-access-groups` in their entitlements. Otherwise the library uses a file that only the user can read. Register your own `INearbyStore` to choose the place yourself.
 - **Visible to everyone in the network** while the search runs: the device name and a random identifier that stays the same.
 - The library has not been checked by independent security experts.
 

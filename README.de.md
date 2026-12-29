@@ -178,7 +178,7 @@ builder.UseAgredoNearby("_myapp._tcp", options => options.DeviceName = "Küchent
 - **Nachweis auf beiden Seiten:** Wer sich verbindet, erkennt das andere Gerät an dessen Zertifikat und weist sich selbst mit einem Schlüssel aus, den nur diese beiden kennen.
 - **Koppeln:** Sitzt jemand zwischen den Geräten, unterscheiden sich die Zahlen. Dass sie trotzdem gleich sind, hat pro Versuch eine Wahrscheinlichkeit von eins zu einer Million, und jeden Versuch muss ein Mensch bestätigen.
 - **Einladungen** sind geheim. Sie gelten einmal, und fünf falsche Versuche beenden sie. Zeige sie, aber verschicke sie nicht.
-- **Der geheime Schlüssel** liegt im Schlüsselbund, im Android-Keystore oder im Datenschutz von Windows. macOS öffnet den Schlüsselbund nur für Apps, die mit einem Team signiert sind und `keychain-access-groups` in den Entitlements haben. Sonst nimmt die Bibliothek eine Datei, die nur der Benutzer lesen kann. Mit einem eigenen `INearbyStore` bestimmst du den Ort selbst.
+- **Der geheime Schlüssel** liegt im Schlüsselbund, im Android-Keystore oder im Datenschutz von Windows. macOS öffnet den Schlüsselbund nur für Apps, die mit einem Team signiert sind und `keychain-access-groups` in den Entitlements haben. Sonst nimmt die Bibliothek eine Datei, die nur der Benutzer lesen kann. Registriere einen eigenen `INearbyStore`, um den Ort selbst zu bestimmen.
 - **Für alle im Netz sichtbar**, solange die Suche läuft: der Gerätename und eine zufällige Kennung, die gleich bleibt.
 - Unabhängige Sicherheitsfachleute haben die Bibliothek nicht geprüft.
 

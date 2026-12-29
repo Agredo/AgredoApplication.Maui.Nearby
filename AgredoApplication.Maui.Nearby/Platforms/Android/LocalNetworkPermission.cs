@@ -15,6 +15,6 @@ internal sealed class LocalNetworkPermission : Permissions.BasePlatformPermissio
             ? [(Name, true)]
             : [];
 
-    public static async Task<bool> RequestAsync() =>
+    public static async Task<bool> AskAsync() =>
         await MainThread.InvokeOnMainThreadAsync(Permissions.RequestAsync<LocalNetworkPermission>).ConfigureAwait(false) == PermissionStatus.Granted;
 }

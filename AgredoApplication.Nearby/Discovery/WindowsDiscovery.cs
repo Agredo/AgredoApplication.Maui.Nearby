@@ -476,6 +476,7 @@ internal sealed class WindowsDiscovery : IServiceDiscovery
         }
     }
 
+#pragma warning disable CS0649 // Windows fills in the fields, or they have to be 0.
     private unsafe struct Cancellation
     {
         public nint Reserved;
@@ -537,6 +538,7 @@ internal sealed class WindowsDiscovery : IServiceDiscovery
         public uint Reserved;
         public nint Target;
     }
+#pragma warning restore CS0649
 
     [DllImport(Library)]
     private static extern unsafe int DnsServiceRegister(RegisterRequest* request, Cancellation* cancellation);

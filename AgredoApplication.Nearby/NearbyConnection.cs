@@ -185,11 +185,11 @@ public sealed class NearbyConnection : IAsyncDisposable
         public override bool CanRead => true;
         public override bool CanSeek => false;
         public override bool CanWrite => false;
-        public override long Length => length;
+        public override long Length { get; } = length;
 
         public override long Position
         {
-            get => length - remaining;
+            get => Length - remaining;
             set => throw new NotSupportedException();
         }
 

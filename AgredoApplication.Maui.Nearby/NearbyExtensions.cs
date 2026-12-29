@@ -1,5 +1,6 @@
 using AgredoApplication.Nearby;
 using AgredoApplication.Nearby.Discovery;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace AgredoApplication.Maui.Nearby;
 
@@ -9,7 +10,7 @@ public static class NearbyExtensions
     /// <param name="serviceType">The Bonjour type of the app, such as <c>_myapp._tcp</c>.</param>
     public static MauiAppBuilder UseAgredoNearby(this MauiAppBuilder builder, string serviceType, Action<NearbyOptions>? configure = null)
     {
-        builder.Services.AddSingleton<INearbyStore, SecureNearbyStore>();
+        builder.Services.TryAddSingleton<INearbyStore, SecureNearbyStore>();
         builder.Services.AddSingleton<INearby>(provider =>
         {
             var options = new NearbyOptions
@@ -39,7 +40,7 @@ public static class NearbyExtensions
     private static void CheckInfoPlist(string serviceType)
     {
         var types = Foundation.NSBundle.MainBundle.ObjectForInfoDictionary("NSBonjourServices") as Foundation.NSArray;
-        var isListed = types is not null && Foundation.NSArray.StringArrayFromHandle(types.Handle)!.Any(type => type?.TrimEnd('.') == serviceType);
+        var isListed = types is not null && Enumerable.Range(0, (int)types.Count).Any(index => types.GetItem<Foundation.NSString>((nuint)index)?.ToString().TrimEnd('.') == serviceType);
         if (!isListed || Foundation.NSBundle.MainBundle.ObjectForInfoDictionary("NSLocalNetworkUsageDescription") is null)
         {
             throw new InvalidOperationException(

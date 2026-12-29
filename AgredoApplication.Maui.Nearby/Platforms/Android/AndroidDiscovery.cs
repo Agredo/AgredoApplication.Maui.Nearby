@@ -19,7 +19,7 @@ internal sealed class AndroidDiscovery : IServiceDiscovery
 
     public async Task StartAsync(ServiceAnnouncement announcement, CancellationToken cancellation)
     {
-        if (!await LocalNetworkPermission.RequestAsync().ConfigureAwait(false))
+        if (!await LocalNetworkPermission.AskAsync().ConfigureAwait(false))
         {
             throw new NearbyException(NearbyError.PermissionDenied, "Access to the local network is not allowed.");
         }
